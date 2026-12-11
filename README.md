@@ -11,25 +11,50 @@ SNS 계정을 키우고 자동화하기 위한 Claude Code 에이전트 모음�
 - SNS를 시작하고 싶은데 무슨 주제로 해야 할지 모르겠는 분
 - 계정은 있는데 팔로워가 늘지 않아 방향을 바꾸고 싶은 분
 
-### 사용법
-1. [Claude Code](https://claude.com/claude-code)를 설치합니다.
-2. 이 레포를 내려받습니다.
+> 결과가 어떻게 나오는지 먼저 보고 싶다면 👉 [컨셉 카드 예시](examples/concept-card-example.md)
+
+### 준비물
+- **Claude 계정**: Claude Code는 Claude 유료 요금제(Pro 이상) 또는 Claude API(Console) 계정으로 로그인해야 쓸 수 있습니다. 처음 실행하면 로그인 화면이 나옵니다.
+- **Claude Code**: 아래 둘 중 편한 것 하나를 설치합니다.
+  - **Claude 데스크톱 앱** (터미널이 낯선 분께 추천): [claude.com/download](https://claude.com/download)에서 받아 설치하면 앱 안의 **Code** 탭에서 쓸 수 있습니다.
+  - **터미널용 Claude Code**: 설치 방법은 [Claude Code 공식 문서](https://docs.claude.com/en/docs/claude-code/overview)를 따라 주세요.
+
+### 1. 에이전트 내려받기
+**방법 A. ZIP으로 받기 (git 필요 없음)**
+1. 이 페이지 위쪽의 초록색 **Code** 버튼 → **Download ZIP**을 누릅니다.
+2. 받은 `my-agent-main.zip`의 압축을 풉니다. (예: 바탕화면에 `my-agent-main` 폴더)
+
+**방법 B. git으로 받기**
+```
+git clone https://github.com/jjjhhhhsssss/my-agent.git
+```
+
+### 2. 폴더에서 실행하기
+에이전트는 **내려받은 폴더를 열고** Claude Code를 실행해야 나타납니다.
+
+**데스크톱 앱에서**
+1. Claude 데스크톱 앱을 열고 **Code** 탭으로 갑니다.
+2. 새 세션을 만들 때 폴더 선택에서 내려받은 `my-agent`(또는 `my-agent-main`) 폴더를 고릅니다.
+3. 대화창에 `/sns-topic`을 입력합니다.
+
+**터미널에서**
+1. 터미널(Windows는 PowerShell, Mac은 터미널 앱)을 엽니다.
+2. 내려받은 폴더로 이동한 뒤 `claude`를 입력합니다.
    ```
-   git clone https://github.com/jjjhhhhsssss/my-agent.git
-   cd my-agent
+   cd Desktop/my-agent-main
+   claude
    ```
-3. 폴더에서 Claude Code를 실행하고 아래처럼 입력합니다.
-   ```
-   /sns-topic
-   ```
-   "인스타 주제 정하고 싶어"처럼 말로 해도 실행됩니다.
+3. Claude Code가 켜지면 `/sns-topic`을 입력합니다.
+
+`/sns-topic` 대신 "인스타 주제 정하고 싶어"처럼 말로 해도 시작됩니다. 완성된 컨셉 카드는 같은 폴더의 `output/`에 저장됩니다.
 
 ### 두 가지 길이
 | 버전 | 시간 | 결과 |
 |---|---|---|
-| ⚡ 빠르게 | 약 5분 | 질문 5개 → 후보 3개 점수표 + 미니 컨셉 카드 |
+| ⚡ 빠르게 | 약 5분 | 질문 5번 → 후보 3개 점수표 + 미니 컨셉 카드 |
 | 🔍 꼼꼼하게 | 15~20분 | 전체 단계 → 전체 컨셉 카드 |
 
+빠른 버전은 처음에 상황·길이를 고른 뒤 **질문 5번**(플랫폼·얼굴 공개·시간은 한 번에 묶어서 물음)을 하고, 평가 전에 웹 조사를 할지 한 번 더 묻습니다. 결과 카드를 보여준 뒤 고칠 곳을 확인하고 저장합니다.
 빠른 버전이 끝난 뒤 마음에 드는 후보로 꼼꼼한 버전을 이어갈 수 있고, 이미 답한 질문은 다시 묻지 않습니다.
 
 ### 진행 순서 (꼼꼼한 버전)
@@ -55,7 +80,7 @@ SNS 계정을 키우고 자동화하기 위한 Claude Code 에이전트 모음�
 | 수익화 | 25 | 10 | 15 | 5 |
 | 자동화 적합성 | 10 | 10 | 10 | 15 |
 
-목적을 여러 개 고르면 평균을 쓰고, 대화 중에 "차별성을 더 중요하게 봐줘"처럼 말하면 비중을 바꿀 수 있습니다.
+목적을 여러 개 고르면 평균을 쓰고, 자동화할 생각이 없다고 답하면 자동화 항목을 빼고 나머지에 나눠 줍니다. 빠른 버전처럼 자동화 의향을 묻지 않았거나 "모르겠음"이면 표 그대로 씁니다. 대화 중에 "차별성을 더 중요하게 봐줘"처럼 말하면 비중을 바꿀 수 있습니다.
 
 ### 컨셉 카드
 - 한 줄 컨셉, 계정 이름·소개 문구, 타겟 페르소나, 말투·톤
@@ -75,6 +100,8 @@ SNS 계정을 키우고 자동화하기 위한 Claude Code 에이전트 모음�
 │   └── stagnation.md         # 정체 계정 진단
 └── templates/
     └── concept-card.md       # 컨셉 카드 양식 (전체·미니)
+examples/
+└── concept-card-example.md   # 가상 사례로 채운 컨셉 카드 예시
 output/                       # 완성된 컨셉 카드가 저장되는 곳
 ```
 
